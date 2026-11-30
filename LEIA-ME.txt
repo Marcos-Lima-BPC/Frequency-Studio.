@@ -1,0 +1,12 @@
+FREQUENCY STUDIO 2.0
+
+Instale Python 3.12 de 64 bits com o launcher py.
+Instale FFmpeg e FFprobe e coloque os executáveis no PATH ou em bin/.
+Execute INSTALAR_E_ABRIR.bat. Nas próximas vezes, execute ABRIR.bat.
+
+Use o Painel inicial para a renderização rápida de 30 segundos. Em Projetos,
+salve o JSON e ajuste duração e formato. Para voltar a um trabalho cancelado,
+selecione-o em Fila de renderização e clique em Retomar.
+
+Veja README.md para uso, licenças, empacotamento e validação.
+A cópia original com os arquivos 1.0 está em legacy/.

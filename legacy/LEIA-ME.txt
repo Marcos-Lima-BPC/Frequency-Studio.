@@ -1,0 +1,49 @@
+FREQUENCY STUDIO 1.0 — Windows 10/11 (64 bits)
+================================================
+Gerador local de vídeos ambientes com áudio original sintetizado.
+
+INSTALAÇÃO
+1. Extraia todo o ZIP para uma pasta local de sua preferência.
+2. Instale Python 3.11 ou superior de https://www.python.org/downloads/windows/
+   Use uma versão de 64 bits, mantenha o suporte Tcl/Tk e marque Add Python to PATH.
+3. Clique duas vezes em INSTALAR_E_ABRIR.bat. A primeira instalação requer internet
+   para instalar Pillow e imageio-ffmpeg em um ambiente virtual local (.venv).
+4. Nas próximas vezes use ABRIR.bat. Não exige internet para gerar vídeos.
+5. Opcional: CRIAR_EXE.bat instala PyInstaller e gera a pasta
+   dist\FrequencyStudio com FrequencyStudio.exe. Mantenha a pasta completa.
+   A compilação ocorre no seu Windows; o ZIP não contém um EXE pré-compilado.
+
+USO
+- Valores iniciais: 528 Hz (centro), 180 min, chuva sintética, diferença binaural
+  4 Hz (esquerdo 526 Hz, direito 530 Hz), 1920x1080, 2 FPS.
+- Volume dos tons e do ambiente independentes; não são níveis SPL calibrados.
+- Selecione um dos três cenários internos ou importe uma imagem própria.
+  A imagem é recortada centralmente para 16:9, sem esticar.
+- Escolha o nome e local do arquivo MP4. Clique em Teste de 20 s para criar
+  uma prévia curta ao lado do arquivo de saída (sufixo _teste).
+- Clique em Exportar MP4. A barra indica avanço temporal da codificação.
+  Cancelar remove o arquivo temporário e preserva o arquivo anterior.
+- O vídeo usa H.264, AAC estéreo 48 kHz, 192 kb/s nominal e pixel format yuv420p.
+- 1–2 FPS para imagens estáticas; 24 ou 30 FPS para maior compatibilidade.
+- A velocidade e o tamanho dependem da duração, resolução, FPS e hardware.
+  Reserve espaço para a saída temporária e para a versão final (faststart).
+- Os cenários internos são imagens estáticas, não vídeos animados.
+- Chuva e oceano são aproximações de textura sonora por ruído filtrado, não
+  gravações naturais. Áudio gerado matematicamente, sem músicas de terceiros.
+- Para perceber a diferença binaural, use fones estéreo em volume confortável.
+  Não há garantia de indução de sono, concentração ou qualquer efeito clínico.
+  Não divulgue frequências como cura de doenças.
+
+TESTES
+Motor e interface executados em Linux com Tk e FFmpeg. MP4 de 1080p conferido
+com ffprobe; cinco ambientes renderizados; FFT conferiu os canais 526/530 Hz;
+cancelamento testado. Não foi possível executar em Windows nem validar o EXE
+compilado ou uma renderização completa de três horas neste ambiente.
+
+ARQUIVOS
+studio.py - Interface gráfica
+engine.py - Síntese sonora, cenário e renderização
+requirements.txt - Dependências
+INSTALAR_E_ABRIR.bat - Instala e inicia
+ABRIR.bat - Inicia após instalação
+CRIAR_EXE.bat - Compila distribuição executável opcional
